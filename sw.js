@@ -2,7 +2,7 @@
  * AkihiroLabs — Kanji Bridge — service worker
  * Bump CACHE whenever you change files so installed apps pick up the update.
  */
-const CACHE = 'kanji-bridge-v2';
+const CACHE = 'kanji-bridge-v3';
 const SHELL = [
   './',
   './index.html',
