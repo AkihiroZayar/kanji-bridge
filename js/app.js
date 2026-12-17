@@ -28,7 +28,9 @@
   function applyLang() {
     document.documentElement.lang = lang;
     document.body.classList.toggle("lang-my", lang === "my");
+    document.body.classList.toggle("lang-ja", lang === "ja");
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); }); // trusted strings from js/i18n.js
     document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     $("furi-input").placeholder = t("placeholder");
     updateCharCount();
@@ -36,6 +38,7 @@
     updateFuriToggle();
     updateResultCount();
     updateFixHint();
+    renderChips();
     renderHistory();
     if (lastStatusKey) setStatus(lastStatusState, lastStatusKey, lastStatusExtra);
   }
@@ -123,18 +126,31 @@
     $("clear-input").hidden = n === 0;
   }
 
+  /* ── Example cards ───────────────────────────────────────── */
+  const EX_VISIBLE = 4;
+  let examplesOpen = false, selectedEx = -1;
+
   function renderChips() {
-    $("chips").innerHTML = EXAMPLES.map((ex, i) =>
-      `<button type="button" class="chip" data-ex="${i}"><span class="lvl lvl-${ex.level.toLowerCase()}">${ex.level}</span>${ex.name}</button>`
-    ).join("");
+    const list = examplesOpen ? EXAMPLES : EXAMPLES.slice(0, EX_VISIBLE);
+    $("chips").innerHTML = list.map((ex, i) => {
+      const name = (ex.t && (ex.t[lang] || ex.t.en)) || ex.name;
+      return `<button type="button" class="ex-card" data-ex="${i}" aria-pressed="${i === selectedEx}">` +
+        `<svg class="ic"><use href="#i-${ex.icon || "book"}"/></svg>` +
+        `<span class="ex-name"${lang === "ja" ? ' lang="ja"' : ""}>${name}</span>` +
+        `<span class="lvl lvl-${ex.level.toLowerCase()}">${ex.level}</span></button>`;
+    }).join("");
+    $("examples-more").setAttribute("aria-expanded", String(examplesOpen));
+    $("examples-more-text").textContent = t(examplesOpen ? "fewerEx" : "moreEx");
   }
 
   function setEx(i) {
     const input = $("furi-input");
     input.value = EXAMPLES[i].text;
+    selectedEx = i;
+    renderChips();
     updateCharCount();
     clearStatus();
-    input.focus();
+    doFurigana();
   }
 
   /* ── Status line ──────────────────────────────────────────── */
@@ -215,6 +231,10 @@
     resultUnknown = unknown;
     updateResultCount();
     updateFixHint();
+    $("result-card").classList.add("has-result");
+    $("result-count").hidden = false;
+    $("copy-btn").disabled = false;
+    $("dl-btn").disabled = false;
   }
 
   function updateFixHint() {
@@ -230,11 +250,10 @@
     currentWords = words;
     closeFixPop();
     paintResult();
-    const card = $("result-card");
-    const wasHidden = card.hidden;
-    card.hidden = false;
-    if (wasHidden) card.classList.add("enter");
-    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    const washi = $("washi");
+    washi.classList.remove("enter"); void washi.offsetWidth; washi.classList.add("enter");
+    // Side-by-side on wide screens; on phones the output is below, so bring it into view
+    if (window.matchMedia("(max-width: 860px)").matches) $("result-card").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   /* ── History ─────────────────────────────────────────────── */
@@ -467,13 +486,10 @@
     document.querySelectorAll(".kb-w.editing").forEach(x => x.classList.remove("editing"));
     el.classList.add("editing");
 
-    const pop = $("fix-pop"), card = $("result-card");
+    const pop = $("fix-pop");
     pop.hidden = false;
-    const cr = card.getBoundingClientRect(), wr = el.getBoundingClientRect();
-    const maxLeft = card.clientWidth - pop.offsetWidth - 12;
-    pop.style.left = Math.max(12, Math.min(maxLeft, wr.left - cr.left + wr.width / 2 - pop.offsetWidth / 2)) + "px";
-    pop.style.top = (wr.bottom - cr.top + 8) + "px";
-    $("fix-input").focus();
+    pop.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    $("fix-input").focus({ preventScroll: true });
     $("fix-input").select();
   }
 
@@ -553,7 +569,12 @@
     $("chips").addEventListener("click", e => { const c = e.target.closest("[data-ex]"); if (c) setEx(+c.dataset.ex); });
 
     const input = $("furi-input");
-    input.addEventListener("input", () => { updateCharCount(); if (lastStatusKey === "stEmpty") clearStatus(); });
+    input.addEventListener("input", () => {
+      updateCharCount();
+      if (lastStatusKey === "stEmpty") clearStatus();
+      if (selectedEx !== -1) { selectedEx = -1; renderChips(); }
+    });
+    $("examples-more").addEventListener("click", () => { examplesOpen = !examplesOpen; renderChips(); });
     input.addEventListener("keydown", e => {
       if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); doFurigana(); }
     });
@@ -569,6 +590,10 @@
     $("furi-out").addEventListener("click", e => {
       const w = e.target.closest(".kb-w"); if (w) openFixPop(w);
     });
+    $("furi-out").addEventListener("keydown", e => {
+      const w = e.target.closest(".kb-w");
+      if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openFixPop(w); }
+    });
     $("fix-save").addEventListener("click", saveFix);
     $("fix-cancel").addEventListener("click", closeFixPop);
     $("fix-auto").addEventListener("click", useAutoReading);
@@ -576,9 +601,6 @@
     $("fix-input").addEventListener("keydown", e => {
       if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); saveFix(); }
       else if (e.key === "Escape") closeFixPop();
-    });
-    document.addEventListener("mousedown", e => {
-      if (!$("fix-pop").hidden && !e.target.closest("#fix-pop") && !e.target.closest(".kb-w")) closeFixPop();
     });
 
     $("history-toggle").addEventListener("click", toggleHistorySection);

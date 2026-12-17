@@ -3,6 +3,16 @@
 All notable changes to **Kanji Bridge 漢字ブリッジ** are documented here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.5.1-beta] — 2026-12-17
+
+- **New "paper" design.** Warm off-white page, Manrope headlines, DM Sans interface and a Noto Serif JP (mincho) reading view with red furigana on a washi-paper panel. AkihiroLabs navy stays the main colour.
+- **Side-by-side workspace:** 01 / INPUT on the left, 02 / OUTPUT on the right (stacked on phones). The output panel is always visible.
+- **New hero** with a 橋 → はし "bridge" illustration.
+- **Example cards** with icons and JLPT level badges; tap one to add furigana right away. "More examples" shows all eight.
+- **Tap-to-fix** now opens inline inside the reading panel, and words can be fixed with the keyboard (Tab + Enter).
+- AkihiroLabs label kept in the header and footer; new "Your text stays in this browser" note.
+- Service worker cache bumped to `kanji-bridge-v5`.
+
 ## [1.5.0] — 2026-12-17
 
 - **More accurate readings for numbers and counters.** Sound changes are now applied: 三本 さんぼん, 1本 いっぽん, 六分 ろっぷん, 八杯 はっぱい, 三匹 さんびき, 一個 いっこ, 三階 さんがい, 一人 ひとり, 四人 よにん, 四時 よじ, 九時 くじ, 二日 ふつか, 二十日 はつか, 三月一日 ついたち, 二十歳 はたち. Multi-character numbers are read as one (二十, 三千円, 二〇二六年).

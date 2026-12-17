@@ -203,7 +203,7 @@
           ? "<ruby>" + escapeHtml(seg.base) + "<rt>" + escapeHtml(seg.rt) + "</rt></ruby>"
           : escapeHtml(seg.base)).join("");
       }
-      html += '<span class="' + cls + '" data-i="' + i + '">' + inner + "</span>";
+      html += '<span class="' + cls + '" data-i="' + i + '" tabindex="0" role="button">' + inner + "</span>";
     });
     return { html, count, unknown };
   }

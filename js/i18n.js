@@ -5,7 +5,7 @@
 var I18N = {
   en: {
     install: "Install",
-    eyebrow: "Free furigana generator",
+    eyebrow: "Japanese reading tool",
     title: "Read any Japanese text with furigana",
     sub: "Paste your text and get hiragana readings above every kanji — free, right in your browser.",
     demoCaption: "↑ The small hiragana above the kanji is furigana.",
@@ -25,7 +25,7 @@ var I18N = {
     stEmpty: "Paste some Japanese text first.",
     stDone: "Done! Scroll down to see the result.",
     stError: "Something went wrong: ",
-    result: "Your text with furigana",
+    result: "Reading preview",
     count: "{n} readings added",
     count1: "1 reading added",
     hideFuri: "Hide furigana",
@@ -54,6 +54,16 @@ var I18N = {
     fixCancel: "Cancel",
     fixAuto: "Use automatic reading",
     fixErr: "Please type the reading in hiragana (katakana is fine too).",
+    navExamples: "Examples",
+    titleHtml: "Read Japanese<br> with <em>furigana</em><b>.</b>",
+    artCaption: "Small readings above kanji. A little less guesswork.",
+    inTitle: "Japanese text",
+    outEmpty: "Your text with furigana will appear here.",
+    examplesTitle: "Try an example",
+    examplesSub: "Choose a sample to see how it works.",
+    moreEx: "More examples",
+    fewerEx: "Fewer examples",
+    footNote: "Your text stays in this browser.",
     footer: "© 2026 AkihiroLabs · Furigana by Kuromoji · 100% free"
   },
   ja: {
@@ -78,7 +88,7 @@ var I18N = {
     stEmpty: "まず日本語のテキストを入力してください。",
     stDone: "完了！下に結果が表示されています。",
     stError: "エラーが発生しました：",
-    result: "ふりがな付きテキスト",
+    result: "ふりがなプレビュー",
     count: "{n}個の読みを追加",
     count1: "1個の読みを追加",
     hideFuri: "ふりがなを隠す",
@@ -107,6 +117,16 @@ var I18N = {
     fixCancel: "キャンセル",
     fixAuto: "自動の読みに戻す",
     fixErr: "読みはひらがなで入力してください（カタカナも可）。",
+    navExamples: "例文",
+    titleHtml: "どんな日本語にも、<br><em>ふりがな</em><b>を。</b>",
+    artCaption: "漢字の上に、小さな読み方。もう迷わない。",
+    inTitle: "日本語のテキスト",
+    outEmpty: "ここにふりがな付きのテキストが表示されます。",
+    examplesTitle: "例文で試す",
+    examplesSub: "例文を選ぶと、すぐに読み方が付きます。",
+    moreEx: "もっと見る",
+    fewerEx: "閉じる",
+    footNote: "テキストはこのブラウザの中だけで処理されます。",
     footer: "© 2026 AkihiroLabs · ふりがな：Kuromoji · 完全無料"
   },
   my: {
@@ -131,7 +151,7 @@ var I18N = {
     stEmpty: "ဂျပန်စာသား အရင်ထည့်ပါ။",
     stDone: "ပြီးပါပြီ! ရလဒ်ကို အောက်တွင် ကြည့်ပါ။",
     stError: "အမှားတစ်ခု ဖြစ်ပွားခဲ့သည် - ",
-    result: "ဖူရိဂါနာပါ စာသား",
+    result: "ဖူရိဂါနာ ကြိုကြည့်ရန်",
     count: "အသံထွက် {n} ခု ထည့်ပြီး",
     count1: "အသံထွက် 1 ခု ထည့်ပြီး",
     hideFuri: "ဖူရိဂါနာ ဖျောက်ရန်",
@@ -160,18 +180,28 @@ var I18N = {
     fixCancel: "မလုပ်တော့ပါ",
     fixAuto: "အလိုအလျောက် အသံထွက်ကို ပြန်သုံးရန်",
     fixErr: "အသံထွက်ကို ဟိရာဂါနာဖြင့် ရိုက်ပါ (ခါတာခါနာလည်း ရပါသည်)။",
+    navExamples: "ဥပမာများ",
+    titleHtml: "ဂျပန်စာကို<br><em>ဖူရိဂါနာ</em>ဖြင့် ဖတ်ပါ<b>။</b>",
+    artCaption: "ခန်းဂျီးအပေါ်တွင် အသံထွက်လေးများ။ ခန့်မှန်းစရာ နည်းသွားပြီ။",
+    inTitle: "ဂျပန်စာသား",
+    outEmpty: "ဖူရိဂါနာပါ စာသား ဤနေရာတွင် ပေါ်လာပါမည်။",
+    examplesTitle: "ဥပမာဖြင့် စမ်းကြည့်ပါ",
+    examplesSub: "ဥပမာတစ်ခု ရွေးလိုက်ရုံဖြင့် အသံထွက်များ ချက်ချင်း ပေါ်လာပါမည်။",
+    moreEx: "နောက်ထပ် ဥပမာများ",
+    fewerEx: "လျှော့ပြရန်",
+    footNote: "သင့်စာသားသည် ဤ browser ထဲတွင်သာ ရှိနေပါသည်။",
     footer: "© 2026 AkihiroLabs · ဖူရိဂါနာ - Kuromoji · လုံးဝ အခမဲ့"
   }
 };
 
 /* Example texts for general learners — grouped by JLPT level */
 var EXAMPLES = [
-  { level: "N5", name: "自己紹介", text: "はじめまして。私の名前は田中です。東京に住んでいます。毎日、電車で学校に行きます。どうぞよろしくお願いします。" },
-  { level: "N5", name: "天気",     text: "今日はとてもいい天気です。空が青くて、風も気持ちいいです。午後は友達と公園へ散歩に行きます。" },
-  { level: "N4", name: "買い物",   text: "駅前の店で新しい靴を買いました。少し高かったけれど、色が気に入ったので、明日から履くつもりです。" },
-  { level: "N3", name: "日記",     text: "昨日は久しぶりに実家に帰った。母が作ってくれた料理を食べながら、家族と遅くまで話した。やっぱり家は落ち着く。" },
-  { level: "N3", name: "駅のアナウンス", text: "まもなく、二番線に快速電車が参ります。危ないですから、黄色い線の内側までお下がりください。" },
-  { level: "N2", name: "仕事メール", text: "お疲れ様です。明日の会議の資料を添付いたしましたので、ご確認のほどよろしくお願いいたします。" },
-  { level: "N1", name: "ニュース", text: "政府は本日、再生可能エネルギーの普及を促進するため、新たな補助金制度を導入すると発表した。" },
-  { level: "N1", name: "小説",     text: "窓の外では、静かに雪が降り続いていた。彼女は冷めた紅茶を一口飲み、遠い記憶を辿るように目を閉じた。" }
+  { level: "N5", name: "自己紹介", icon: "person", t: { en: "Self-introduction", ja: "自己紹介", my: "ကိုယ်တိုင်မိတ်ဆက်" }, text: "はじめまして。私の名前は田中です。東京に住んでいます。毎日、電車で学校に行きます。どうぞよろしくお願いします。" },
+  { level: "N5", name: "天気", icon: "sun", t: { en: "Weather", ja: "天気", my: "ရာသီဥတု" }, text: "今日はとてもいい天気です。空が青くて、風も気持ちいいです。午後は友達と公園へ散歩に行きます。" },
+  { level: "N4", name: "買い物", icon: "bag", t: { en: "Shopping", ja: "買い物", my: "ဈေးဝယ်ခြင်း" }, text: "駅前の店で新しい靴を買いました。少し高かったけれど、色が気に入ったので、明日から履くつもりです。" },
+  { level: "N3", name: "日記", icon: "pencil", t: { en: "Diary", ja: "日記", my: "နေ့စဉ်မှတ်တမ်း" }, text: "昨日は久しぶりに実家に帰った。母が作ってくれた料理を食べながら、家族と遅くまで話した。やっぱり家は落ち着く。" },
+  { level: "N3", name: "駅のアナウンス", icon: "train", t: { en: "Train announcement", ja: "駅のアナウンス", my: "ဘူတာ ကြေညာချက်" }, text: "まもなく、二番線に快速電車が参ります。危ないですから、黄色い線の内側までお下がりください。" },
+  { level: "N2", name: "仕事メール", icon: "mail", t: { en: "Work email", ja: "仕事メール", my: "အလုပ် အီးမေးလ်" }, text: "お疲れ様です。明日の会議の資料を添付いたしましたので、ご確認のほどよろしくお願いいたします。" },
+  { level: "N1", name: "ニュース", icon: "news", t: { en: "News", ja: "ニュース", my: "သတင်း" }, text: "政府は本日、再生可能エネルギーの普及を促進するため、新たな補助金制度を導入すると発表した。" },
+  { level: "N1", name: "小説", icon: "feather", t: { en: "Novel", ja: "小説", my: "ဝတ္ထု" }, text: "窓の外では、静かに雪が降り続いていた。彼女は冷めた紅茶を一口飲み、遠い記憶を辿るように目を閉じた。" }
 ];

@@ -7,14 +7,14 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#1E3A8A">
+    <meta name="theme-color" content="#F8F7F2">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Kanji Bridge">
     <meta name="author" content="AkihiroLabs" />
     <meta name="description" content="Paste any Japanese text and get hiragana furigana above every kanji, instantly in your browser." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
@@ -36,140 +36,190 @@
         <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
         <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
         <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+        <symbol id="i-type" viewBox="0 0 24 24"><path d="M3 19 9 5l6 14M5 14h8m2-3h5a1 1 0 0 1 1 1v7m0-4h-4a2 2 0 0 0 0 4h4"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5c-2.4-2-5.4-2.5-9-1.5v14c3.6-1 6.6-.5 9 1.5 2.4-2 5.4-2.5 9-1.5V5c-3.6-1-6.6-.5-9 1.5Z"/><path d="M12 6.5v14"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+        <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></symbol>
+        <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1.5 12h-17L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+        <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14m-7-8v8m-4 7-3 3m11-3 3 3M8.5 15h.01m7 0h.01"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+        <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2Z"/><path d="M17 9h3v10a2 2 0 0 1-2 2M8 9h5M8 13h5M8 17h3"/></symbol>
+        <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4c-7 0-12 5-12 12v4m0-4h6c3.5-1 6-5 6-12Z"/><path d="m4 20 8-8"/></symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16v4Z"/><path d="m14 6 4 4"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
         <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
       </defs>
     </svg>
 
-    <nav>
-      <a class="nav-brand" href="./" aria-label="Kanji Bridge home">
-        <img class="nav-logo" src="app-icon.png" alt="" width="34" height="34">
-        <span class="nav-names">
-          <span class="logo-jp">漢字ブリッジ</span>
-          <span class="logo-en">Kanji Bridge</span>
-        </span>
-      </a>
-      <div class="nav-right">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <svg class="ic ic-sm lang-globe"><use href="#i-globe"/></svg>
-          <button type="button" data-lang="en">EN</button>
-          <button type="button" data-lang="ja">日本語</button>
-          <button type="button" data-lang="my">မြန်မာ</button>
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="./" aria-label="Kanji Bridge home">
+          <img class="brand-logo" src="app-icon.png" alt="" width="40" height="40">
+          <span class="brand-names">
+            <span class="brand-en">Kanji Bridge</span>
+            <span class="brand-jp" lang="ja">漢字ブリッジ</span>
+          </span>
+        </a>
+        <div class="topbar-right">
+          <a class="top-link" href="#examples" data-i18n="navExamples">Examples</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <svg class="ic ic-sm lang-globe"><use href="#i-globe"/></svg>
+            <button type="button" data-lang="en" aria-label="EN"><span class="ll">EN</span><span class="ls">EN</span></button>
+            <button type="button" data-lang="ja" aria-label="日本語"><span class="ll">日本語</span><span class="ls">JA</span></button>
+            <button type="button" data-lang="my" aria-label="မြန်မာ"><span class="ll">မြန်မာ</span><span class="ls">MY</span></button>
+          </div>
+          <button class="btn btn-ghost btn-sm install-btn" data-install hidden>
+            <svg class="ic ic-sm"><use href="#i-download"/></svg><span data-i18n="install">Install</span>
+          </button>
+          <a class="labs-pill" href="https://akihirolabs.com" target="_blank" rel="noopener" aria-label="AkihiroLabs">Akihiro<span>Labs</span></a>
         </div>
-        <button class="btn btn-ghost btn-sm install-btn" data-install hidden>
-          <svg class="ic ic-sm"><use href="#i-download"/></svg><span data-i18n="install">Install</span>
-        </button>
-        <a class="nav-labs" href="https://akihirolabs.com" target="_blank" rel="noopener">AkihiroLabs</a>
-      </div>
-    </nav>
-
-    <!-- HERO: shows what furigana is before asking for anything -->
-    <header class="hero">
-      <p class="eyebrow" data-i18n="eyebrow">Free furigana generator</p>
-      <h1 data-i18n="title">Read any Japanese text with furigana</h1>
-      <p class="hero-sub" data-i18n="sub">Paste your text and get hiragana readings above every kanji — free, right in your browser.</p>
-
-      <div class="demo" aria-label="Example: 日本語を勉強するのは楽しい">
-        <p class="demo-text"><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>するのは<ruby>楽<rt>たの</rt></ruby>しい。</p>
-        <p class="demo-caption" data-i18n="demoCaption">↑ The small hiragana above the kanji is furigana.</p>
       </div>
     </header>
 
-    <main class="section">
-      <!-- STEP 1 + 2: input -->
-      <section class="card" id="tool-card">
-        <div class="step-head">
-          <h2 class="step-title"><span class="step-num">1</span><span data-i18n="step1">Paste Japanese text</span></h2>
-          <div class="dict-chip loading" id="dict-chip" role="status" aria-live="polite">
-            <span class="dict-dot"></span><span id="dict-chip-text">Loading…</span>
+    <main class="wrap">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">JAPANESE READING TOOL</span></div>
+          <h1 data-i18n-html="titleHtml">Read Japanese<br> with <em>furigana</em><b>.</b></h1>
+          <p class="hero-sub" data-i18n="sub">Paste your text and get hiragana readings above every kanji — free, right in your browser.</p>
+        </div>
+        <div class="bridge-art" aria-hidden="true">
+          <div class="art-top"><span>READING STUDY</span><span>FIG. 01</span></div>
+          <div class="art-mid">
+            <div class="art-card art-card-a"><span class="art-kanji" lang="ja">橋</span><span class="art-label">KANJI</span></div>
+            <svg class="art-arrow" width="61" height="39" viewBox="0 0 61 39" fill="none">
+              <path d="M2 32C17 6 37 3 57 19m-13 0 14 1-3-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+              <path d="m12 8 2-5 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="currentColor"/>
+            </svg>
+            <div class="art-card art-card-b"><ruby class="art-kanji" lang="ja">橋<rt>はし</rt></ruby><span class="art-label">FURIGANA</span></div>
           </div>
+          <div class="art-caption" data-i18n="artCaption">Small readings above kanji. A little less guesswork.</div>
         </div>
+      </section>
 
-        <div class="dict-progress" id="dict-progress">
-          <div class="dict-progress-bar"><span id="dict-bar"></span></div>
-          <p class="dict-note" data-i18n="dictNote">First visit only — the ~7MB dictionary is downloading. You can start typing now.</p>
-        </div>
-
-        <div class="examples">
-          <span class="examples-label" data-i18n="examples">Or try an example:</span>
-          <div class="chips" id="chips"></div>
-        </div>
-
-        <div class="input-wrap">
-          <textarea id="furi-input" rows="5" spellcheck="false"></textarea>
-          <div class="input-meta">
-            <span id="char-count">0</span>
-            <button type="button" class="link-btn" id="clear-input" hidden>
+      <!-- WORKSPACE: input | output -->
+      <section class="workspace" aria-label="Furigana workspace">
+        <!-- 01 INPUT -->
+        <div class="pane pane-in">
+          <div class="pane-head">
+            <div class="pane-title">
+              <span class="pane-icon"><svg class="ic"><use href="#i-type"/></svg></span>
+              <div>
+                <label for="furi-input" class="pane-name" data-i18n="inTitle">Japanese text</label>
+                <div class="pane-meta">01 / INPUT
+                  <span class="dict-chip loading" id="dict-chip" role="status" aria-live="polite"><span class="dict-dot"></span><span id="dict-chip-text">Loading…</span></span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-text" id="clear-input" hidden>
               <svg class="ic ic-sm"><use href="#i-x"/></svg><span data-i18n="clear">Clear</span>
             </button>
           </div>
+          <div class="pane-body">
+            <div class="dict-progress" id="dict-progress">
+              <div class="dict-progress-bar"><span id="dict-bar"></span></div>
+              <p class="dict-note" data-i18n="dictNote">First visit only — the ~7MB dictionary is downloading. You can start typing now.</p>
+            </div>
+            <textarea id="furi-input" lang="ja" spellcheck="false"></textarea>
+            <div class="pane-foot">
+              <span class="char-count" id="char-count">0</span>
+              <button class="run-btn" id="furi-btn" type="button">
+                <svg class="ic ic-sm"><use href="#i-sparkle"/></svg>
+                <span data-i18n="run">Add furigana</span>
+                <svg class="ic ic-sm"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+            <div class="run-hint"><kbd class="run-kbd">Ctrl + Enter</kbd></div>
+            <div class="loader-wrap" id="furi-loader"><div class="loader-bar"></div></div>
+            <p class="status-line" id="furi-status" role="status" aria-live="polite"></p>
+          </div>
         </div>
 
-        <h2 class="step-title step-title-2"><span class="step-num">2</span><span data-i18n="step2">Add the readings</span></h2>
-        <button class="run-btn" id="furi-btn" type="button">
-          <span class="run-mark" aria-hidden="true">振</span>
-          <span data-i18n="run">Add furigana</span>
-          <kbd class="run-kbd">Ctrl + Enter</kbd>
-        </button>
-        <div class="loader-wrap" id="furi-loader"><div class="loader-bar"></div></div>
-        <p class="status-line" id="furi-status" role="status" aria-live="polite"></p>
+        <!-- 02 OUTPUT -->
+        <div class="pane pane-out" id="result-card">
+          <div class="pane-head">
+            <div class="pane-title">
+              <span class="pane-icon pane-icon-red"><svg class="ic"><use href="#i-book"/></svg></span>
+              <div>
+                <h2 class="pane-name" data-i18n="result">Reading preview</h2>
+                <div class="pane-meta">02 / OUTPUT <span class="result-count" id="result-count" hidden></span></div>
+              </div>
+            </div>
+            <div class="pane-actions">
+              <button class="btn btn-text" id="copy-btn" type="button" disabled>
+                <svg class="ic ic-sm"><use href="#i-copy"/></svg><span data-i18n="copy">Copy</span>
+              </button>
+              <button class="btn btn-primary btn-sm" id="dl-btn" type="button" disabled>
+                <svg class="ic ic-sm"><use href="#i-file"/></svg><span data-i18n="pdf">Save PDF</span>
+              </button>
+            </div>
+          </div>
+          <div class="pane-body">
+            <div class="washi" id="washi">
+              <p class="out-empty" id="out-empty">
+                <span class="out-empty-mark" lang="ja">振</span>
+                <span data-i18n="outEmpty">Your text with furigana will appear here.</span>
+              </p>
+              <div class="furigana-result" id="furi-out" lang="ja"></div>
+
+              <div class="fix-pop" id="fix-pop" role="group" aria-labelledby="fix-word" hidden>
+                <div class="fix-pop-head"><span data-i18n="fixTitle">Reading for</span> <strong class="fix-word" id="fix-word" lang="ja"></strong></div>
+                <div class="fix-row">
+                  <input class="fix-input" id="fix-input" type="text" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="fix-word">
+                  <button type="button" class="btn btn-primary btn-sm" id="fix-save" data-i18n="fixSave">Save</button>
+                  <button type="button" class="btn btn-text" id="fix-cancel" data-i18n="fixCancel">Cancel</button>
+                </div>
+                <p class="fix-err" id="fix-err" role="alert"></p>
+                <button type="button" class="btn btn-text btn-tiny" id="fix-auto" data-i18n="fixAuto" hidden>Use automatic reading</button>
+              </div>
+            </div>
+            <div class="out-foot">
+              <p class="fix-hint" id="fix-hint">
+                <svg class="ic ic-sm"><use href="#i-edit"/></svg>
+                <span id="fix-hint-text">Reading looks wrong? Tap the word to fix it.</span>
+                <span class="fix-count" id="fix-count" hidden>
+                  · <span id="fix-count-text"></span>
+                  <button type="button" class="btn btn-text btn-tiny danger" id="fix-reset-all" data-i18n="fixResetAll">Reset</button>
+                </span>
+              </p>
+              <div class="out-tools">
+                <div class="size-ctrl" role="group" aria-label="Text size">
+                  <button class="btn btn-text btn-icon" id="font-down" type="button" aria-label="Smaller"><svg class="ic ic-sm"><use href="#i-minus"/></svg></button>
+                  <span class="font-size-label" id="font-size-label">100%</span>
+                  <button class="btn btn-text btn-icon" id="font-up" type="button" aria-label="Larger"><svg class="ic ic-sm"><use href="#i-plus"/></svg></button>
+                </div>
+                <button class="btn btn-text" id="furigana-toggle-btn" type="button" aria-pressed="true">
+                  <svg class="ic ic-sm"><use href="#i-eye-off"/></svg><span data-i18n="hideFuri">Hide furigana</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- STEP 3: result (hidden until there is one) -->
-      <section class="card result-card" id="result-card" hidden>
-        <div class="result-head">
-          <h2 class="step-title"><span class="step-num">3</span><span data-i18n="result">Your text with furigana</span></h2>
-          <span class="result-count" id="result-count"></span>
-        </div>
-
-        <div class="result-toolbar">
-          <button class="btn btn-ghost btn-sm" id="furigana-toggle-btn" type="button" aria-pressed="true">
-            <svg class="ic ic-sm"><use href="#i-eye-off"/></svg><span data-i18n="hideFuri">Hide furigana</span>
-          </button>
-          <div class="size-ctrl" role="group" aria-label="Text size">
-            <button class="btn btn-ghost btn-sm btn-icon" id="font-down" type="button" aria-label="Smaller"><svg class="ic ic-sm"><use href="#i-minus"/></svg></button>
-            <span class="font-size-label" id="font-size-label">100%</span>
-            <button class="btn btn-ghost btn-sm btn-icon" id="font-up" type="button" aria-label="Larger"><svg class="ic ic-sm"><use href="#i-plus"/></svg></button>
+      <!-- EXAMPLES -->
+      <section class="examples" id="examples">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title" data-i18n="examplesTitle">Try an example</h2>
+            <p class="sec-sub" data-i18n="examplesSub">Choose a sample to see how it works.</p>
           </div>
-          <span class="toolbar-spacer"></span>
-          <button class="btn btn-ghost btn-sm" id="copy-btn" type="button">
-            <svg class="ic ic-sm"><use href="#i-copy"/></svg><span data-i18n="copy">Copy</span>
-          </button>
-          <button class="btn btn-primary btn-sm" id="dl-btn" type="button">
-            <svg class="ic ic-sm"><use href="#i-file"/></svg><span data-i18n="pdf">Save PDF</span>
+          <button type="button" class="btn btn-text" id="examples-more" aria-expanded="false" aria-controls="chips">
+            <span id="examples-more-text">More examples</span><svg class="ic ic-sm ex-chev"><use href="#i-chevron"/></svg>
           </button>
         </div>
-
-        <div class="paper">
-          <div class="furigana-result" id="furi-out"></div>
-        </div>
-
-        <p class="fix-hint" id="fix-hint">
-          <svg class="ic ic-sm"><use href="#i-edit"/></svg>
-          <span id="fix-hint-text">Reading looks wrong? Tap the word to fix it.</span>
-          <span class="fix-count" id="fix-count" hidden>
-            · <span id="fix-count-text"></span>
-            <button type="button" class="link-btn danger" id="fix-reset-all" data-i18n="fixResetAll">Reset</button>
-          </span>
-        </p>
-
-        <div class="fix-pop" id="fix-pop" role="dialog" aria-labelledby="fix-word" hidden>
-          <div class="fix-pop-head"><span data-i18n="fixTitle">Reading for</span> <strong class="fix-word" id="fix-word" lang="ja"></strong></div>
-          <input class="fix-input" id="fix-input" type="text" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="fix-word">
-          <p class="fix-err" id="fix-err" role="alert"></p>
-          <div class="fix-actions">
-            <button type="button" class="link-btn" id="fix-auto" data-i18n="fixAuto" hidden>Use automatic reading</button>
-            <span class="toolbar-spacer"></span>
-            <button type="button" class="btn btn-ghost btn-sm" id="fix-cancel" data-i18n="fixCancel">Cancel</button>
-            <button type="button" class="btn btn-primary btn-sm" id="fix-save" data-i18n="fixSave">Save</button>
-          </div>
-        </div>
+        <div class="ex-grid" id="chips"></div>
       </section>
 
       <!-- RECENT -->
-      <section class="card history-card" id="history-section">
+      <section class="history-card" id="history-section">
         <button class="history-toggle" type="button" id="history-toggle" aria-expanded="false">
           <span class="history-title">
-            <svg class="ic"><use href="#i-clock"/></svg>
+            <span class="pane-icon pane-icon-sm"><svg class="ic ic-sm"><use href="#i-clock"/></svg></span>
             <span data-i18n="recent">Recent texts</span>
             <span class="h-badge" id="history-count">0</span>
           </span>
@@ -177,7 +227,7 @@
         </button>
         <div class="history-panel">
           <div class="history-list" id="history-list"></div>
-          <button class="link-btn danger" type="button" id="clear-history" hidden>
+          <button class="btn btn-text btn-tiny danger" type="button" id="clear-history" hidden>
             <svg class="ic ic-sm"><use href="#i-trash"/></svg><span data-i18n="clearAll">Clear all</span>
           </button>
         </div>
@@ -190,15 +240,19 @@
           <strong data-i18n="discordTitle">Join the AkihiroLabs community</strong>
           <span data-i18n="discordSub">Updates, feedback and new tools from AkihiroLabs.</span>
         </div>
-        <a class="discord-btn" href="https://discord.gg/HSuaC72xMD" target="_blank" rel="noopener" data-i18n="discordBtn">Join our Discord</a>
+        <a class="discord-btn" href="https://discord.gg/HSuaC72xMD" target="_blank" rel="noopener"><span data-i18n="discordBtn">Join our Discord</span><svg class="ic ic-sm"><use href="#i-arrow"/></svg></a>
       </aside>
     </main>
 
-    <footer>
-      <img class="foot-logo" src="app-icon.png" alt="" width="40" height="40">
-      <div class="foot-brand">漢字ブリッジ <span>Kanji Bridge</span></div>
-      <a class="foot-labs" href="https://akihirolabs.com" target="_blank" rel="noopener">AkihiroLabs</a>
-      <p><span data-i18n="footer">© 2026 AkihiroLabs · Furigana by Kuromoji · 100% free</span> · v<span id="app-version"></span></p>
+    <footer class="site-foot">
+      <div class="wrap foot-in">
+        <span class="foot-note"><svg class="ic ic-sm"><use href="#i-lock"/></svg><span data-i18n="footNote">Your text stays in this browser.</span></span>
+        <span class="foot-right">
+          <span data-i18n="footer">© 2026 AkihiroLabs · Furigana by Kuromoji · 100% free</span>
+          <span class="foot-ver">v<span id="app-version"></span></span>
+          <a class="labs-pill labs-pill-sm" href="https://akihirolabs.com" target="_blank" rel="noopener" aria-label="AkihiroLabs">Akihiro<span>Labs</span></a>
+        </span>
+      </div>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
