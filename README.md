@@ -14,6 +14,8 @@
   <img src="https://img.shields.io/badge/powered%20by-Kuromoji-1E3A8A" alt="Kuromoji">
 </p>
 
+<p align="center"><img src="docs/screenshot.png" alt="Kanji Bridge v1.5.1 beta screenshot" width="820"></p>
+
 ---
 
 ## ✨ Features
