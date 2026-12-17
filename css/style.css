@@ -154,6 +154,26 @@ textarea::placeholder { color: var(--ink-ghost); }
 .furigana-result ruby, .history-body ruby { ruby-align: center; }
 .furigana-result rt { font-size: .5em; color: var(--ink-soft); font-weight: 500; padding-bottom: .2em; letter-spacing: .02em; }
 .furigana-result.hide-furigana rt { visibility: hidden; }
+
+/* Tap-to-fix readings (v1.5) */
+.result-card { position: relative; }
+.furigana-result .kb-w { cursor: pointer; border-radius: 4px; transition: background .15s; }
+.furigana-result .kb-w:hover, .furigana-result .kb-w.editing { background: var(--accent-soft); }
+.furigana-result .kb-unknown { text-decoration: underline dotted var(--vermilion); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.furigana-result .kb-fixed rt { color: var(--cyan); font-weight: 700; }
+.fix-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 2px 0; font-size: .85rem; color: var(--ink-soft); }
+.fix-hint.warn { color: var(--warn); }
+.fix-hint .link-btn { font-size: inherit; }
+.fix-count { display: inline-flex; align-items: center; gap: 6px; }
+.fix-pop { position: absolute; z-index: 20; width: min(300px, calc(100% - 24px)); background: var(--surface); border: 1px solid var(--border-mid); border-radius: var(--radius-lg); box-shadow: 0 8px 30px rgba(30,58,138,.18); padding: 14px; }
+.fix-pop[hidden] { display: none; }
+.fix-pop-head { font-size: .85rem; color: var(--ink-mid); margin-bottom: 8px; }
+.fix-word { font-family: var(--font-jp); font-size: 1.15rem; color: var(--ink); margin-left: 4px; }
+.fix-input { width: 100%; box-sizing: border-box; font-family: var(--font-jp); font-size: 1.05rem; padding: 9px 11px; border: 1px solid var(--border-mid); border-radius: var(--radius); color: var(--ink); background: var(--surface); }
+.fix-input:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+.fix-err { min-height: 0; margin: 6px 0 0; font-size: .8rem; color: var(--err); }
+.fix-err:empty { display: none; }
+.fix-actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .furigana-placeholder { color: var(--ink-ghost); font-style: italic; font-size: 15px; }
 
 /* HISTORY */

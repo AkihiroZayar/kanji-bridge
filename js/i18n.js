@@ -44,6 +44,16 @@ var I18N = {
     discordTitle: "Join the AkihiroLabs community",
     discordSub: "Updates, feedback and new tools from AkihiroLabs.",
     discordBtn: "Join our Discord",
+    fixHint: "Reading looks wrong? Tap the word to fix it — your fix is saved on this device.",
+    fixUnknown: "{n} word(s) have no reading yet — tap the dotted ones to add it.",
+    fixCount: "Your fixes: {n}",
+    fixResetAll: "Reset",
+    fixResetConfirm: "Remove all your reading fixes on this device?",
+    fixTitle: "Reading for",
+    fixSave: "Save",
+    fixCancel: "Cancel",
+    fixAuto: "Use automatic reading",
+    fixErr: "Please type the reading in hiragana (katakana is fine too).",
     footer: "© 2026 AkihiroLabs · Furigana by Kuromoji · 100% free"
   },
   ja: {
@@ -87,6 +97,16 @@ var I18N = {
     discordTitle: "AkihiroLabs コミュニティに参加しよう",
     discordSub: "AkihiroLabs の最新情報・フィードバック・新しいツール",
     discordBtn: "Discord に参加",
+    fixHint: "読みが違う？その言葉をタップして直せます（この端末に保存されます）。",
+    fixUnknown: "読みが付かなかった言葉が{n}個あります。点線の言葉をタップして追加してください。",
+    fixCount: "修正：{n}件",
+    fixResetAll: "リセット",
+    fixResetConfirm: "この端末に保存した読みの修正をすべて削除しますか？",
+    fixTitle: "読み：",
+    fixSave: "保存",
+    fixCancel: "キャンセル",
+    fixAuto: "自動の読みに戻す",
+    fixErr: "読みはひらがなで入力してください（カタカナも可）。",
     footer: "© 2026 AkihiroLabs · ふりがな：Kuromoji · 完全無料"
   },
   my: {
@@ -130,6 +150,16 @@ var I18N = {
     discordTitle: "AkihiroLabs အသိုင်းအဝိုင်းသို့ ဝင်ရောက်ပါ",
     discordSub: "AkihiroLabs ၏ သတင်းများ၊ အကြံပြုချက်များနှင့် ကိရိယာအသစ်များ",
     discordBtn: "Discord သို့ ဝင်ရန်",
+    fixHint: "အသံထွက် မှားနေသလား? စကားလုံးကို နှိပ်ပြီး ပြင်ပါ — ပြင်ထားချက်ကို ဤစက်တွင် သိမ်းထားပါမည်။",
+    fixUnknown: "အသံထွက် မပါသေးသော စကားလုံး {n} လုံး ရှိသည် — အစက်မျဉ်းပါသော စကားလုံးကို နှိပ်ပြီး ထည့်ပါ။",
+    fixCount: "သင့်ပြင်ဆင်ချက်များ - {n}",
+    fixResetAll: "ပြန်စရန်",
+    fixResetConfirm: "ဤစက်ရှိ အသံထွက် ပြင်ဆင်ချက်အားလုံးကို ဖျက်မလား?",
+    fixTitle: "အသံထွက် -",
+    fixSave: "သိမ်းရန်",
+    fixCancel: "မလုပ်တော့ပါ",
+    fixAuto: "အလိုအလျောက် အသံထွက်ကို ပြန်သုံးရန်",
+    fixErr: "အသံထွက်ကို ဟိရာဂါနာဖြင့် ရိုက်ပါ (ခါတာခါနာလည်း ရပါသည်)။",
     footer: "© 2026 AkihiroLabs · ဖူရိဂါနာ - Kuromoji · လုံးဝ အခမဲ့"
   }
 };

@@ -35,6 +35,7 @@
     updateDictUI();
     updateFuriToggle();
     updateResultCount();
+    updateFixHint();
     renderHistory();
     if (lastStatusKey) setStatus(lastStatusState, lastStatusKey, lastStatusExtra);
   }
@@ -51,11 +52,6 @@
         const DICT = 'https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/dict';
         let tokenizer = null;
 
-        function k2h(str) {
-          return str.replace(/[\\u30A1-\\u30F6]/g, ch =>
-            String.fromCharCode(ch.charCodeAt(0) - 0x60));
-        }
-
         self.onmessage = function(e) {
           if (e.data.type === 'init') {
             kuromoji.builder({ dicPath: DICT }).build((err, tok) => {
@@ -65,23 +61,11 @@
             });
           } else if (e.data.type === 'tokenize') {
             if (!tokenizer) { self.postMessage({ type: 'error', msg: 'Not ready' }); return; }
-            const tokens = tokenizer.tokenize(e.data.text);
-            let html = '', count = 0;
-            tokens.forEach(token => {
-              const surface = token.surface_form;
-              const reading = token.reading;
-              const hasKanji = /[\\u4E00-\\u9FAF\\u3400-\\u4DBF]/.test(surface);
-              if (hasKanji && reading) {
-                const hira = k2h(reading);
-                if (hira !== surface) {
-                  html += '<ruby>' + surface + '<rt>' + hira + '</rt></ruby>';
-                  count++;
-                  return;
-                }
-              }
-              html += surface.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-            });
-            self.postMessage({ type: 'result', html, count });
+            // Send plain tokens back; readings are fixed up in js/readings.js
+            const tokens = tokenizer.tokenize(e.data.text).map(t => ({
+              s: t.surface_form, r: t.reading || '', p: t.pos, p1: t.pos_detail_1, p2: t.pos_detail_2
+            }));
+            self.postMessage({ type: 'result', tokens });
           }
         };
       `;
@@ -112,7 +96,7 @@
       updateDictUI();
       workerReadyResolve();
     } else if (e.data.type === "result") {
-      if (pendingTokenize) { pendingTokenize.resolve({ html: e.data.html, count: e.data.count }); pendingTokenize = null; }
+      if (pendingTokenize) { pendingTokenize.resolve(e.data.tokens); pendingTokenize = null; }
     } else if (e.data.type === "error") {
       if (dictState !== "ready") { dictState = "error"; updateDictUI(); }
       if (pendingTokenize) { pendingTokenize.reject(new Error(e.data.msg)); pendingTokenize = null; }
@@ -171,7 +155,7 @@
   let fontScale = 100; // percent, relative to base size
   const FONT_MIN = 70, FONT_MAX = 170, FONT_STEP = 10;
   let furiganaVisible = true;
-  let resultCount = 0;
+  let resultCount = 0, resultUnknown = 0;
 
   function changeFontSize(dir) {
     fontScale = Math.min(FONT_MAX, Math.max(FONT_MIN, fontScale + dir * FONT_STEP));
@@ -216,10 +200,36 @@
     }
   }
 
-  function showResult(html, count) {
+  /* ── Words + the user's own reading fixes ─────────────────── */
+  let currentWords = null;   // words shown in the result card
+  let fixes = {};            // { surface: hiragana } — saved on this device
+  try { fixes = JSON.parse(localStorage.getItem("kb-fixes") || "{}") || {}; } catch (e) { fixes = {}; }
+  function saveFixes() { try { localStorage.setItem("kb-fixes", JSON.stringify(fixes)); } catch (e) {} }
+  const render = words => KBReadings.renderWords(words, fixes);
+
+  function paintResult() {
+    if (!currentWords) return;
+    const { html, count, unknown } = render(currentWords);
     $("furi-out").innerHTML = html || `<span class="furigana-placeholder">${t("noText")}</span>`;
     resultCount = count;
+    resultUnknown = unknown;
     updateResultCount();
+    updateFixHint();
+  }
+
+  function updateFixHint() {
+    const n = Object.keys(fixes).length;
+    $("fix-hint-text").textContent = resultUnknown > 0
+      ? t("fixUnknown", { n: resultUnknown }) : t("fixHint");
+    $("fix-hint").classList.toggle("warn", resultUnknown > 0);
+    $("fix-count").hidden = n === 0;
+    $("fix-count-text").textContent = t("fixCount", { n });
+  }
+
+  function showResult(words) {
+    currentWords = words;
+    closeFixPop();
+    paintResult();
     const card = $("result-card");
     const wasHidden = card.hidden;
     card.hidden = false;
@@ -229,15 +239,15 @@
 
   /* ── History ─────────────────────────────────────────────── */
   const MAX_HISTORY = 3;
-  let history = []; // [{text, html, count, time}]
+  let history = []; // [{text, words, time}]
 
   function timeLabel() {
     return new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" });
   }
 
-  function addToHistory(text, html, count) {
+  function addToHistory(text, words) {
     if (history.length > 0 && history[0].text === text) return;
-    history.unshift({ text, html, count, time: timeLabel() });
+    history.unshift({ text, words, time: timeLabel() });
     if (history.length > MAX_HISTORY) history = history.slice(0, MAX_HISTORY);
     renderHistory();
   }
@@ -254,17 +264,17 @@
       list.innerHTML = `<p class="history-empty">${t("recentEmpty")}</p>`;
       return;
     }
-    list.innerHTML = history.map((item, i) => `
+    list.innerHTML = history.map((item, i) => { const c = render(item.words).count; return `
       <div class="history-item">
         <div class="history-text">
           <span class="history-preview">${escapeHtml(item.text.slice(0, 70))}${item.text.length > 70 ? "…" : ""}</span>
-          <span class="history-meta">${item.time} · ${item.count === 1 ? t("count1") : t("count", { n: item.count })}</span>
+          <span class="history-meta">${item.time} · ${c === 1 ? t("count1") : t("count", { n: c })}</span>
         </div>
         <div class="history-actions">
           <button type="button" class="btn btn-ghost btn-sm" data-h-open="${i}"><svg class="ic ic-sm"><use href="#i-open"/></svg><span>${t("open")}</span></button>
           <button type="button" class="btn btn-ghost btn-sm btn-icon" data-h-pdf="${i}" aria-label="PDF" title="PDF"><svg class="ic ic-sm"><use href="#i-file"/></svg></button>
         </div>
-      </div>`).join("");
+      </div>`; }).join("");
   }
 
   function toggleHistorySection() {
@@ -277,7 +287,7 @@
     $("furi-input").value = history[i].text;
     updateCharCount();
     clearStatus();
-    showResult(history[i].html, history[i].count);
+    showResult(history[i].words);
   }
 
   function clearHistory() {
@@ -437,8 +447,69 @@
 
   function downloadHistoryPDF(i, btn) {
     const item = history[i];
+    const { html, count } = render(item.words);
     return withBusy(btn, () =>
-      renderToPDF(item.html, `${item.time} · ${item.count} readings`, `furigana-${i + 1}`));
+      renderToPDF(html, `${item.time} · ${count} readings`, `furigana-${i + 1}`));
+  }
+
+  /* ── Tap a word to fix its reading ─────────────────────────── */
+  let fixIndex = -1;
+
+  function openFixPop(el) {
+    const i = +el.dataset.i, w = currentWords[i];
+    if (!w) return;
+    fixIndex = i;
+    const fixed = Object.prototype.hasOwnProperty.call(fixes, w.s);
+    $("fix-word").textContent = w.s;
+    $("fix-input").value = fixed ? fixes[w.s] : (w.r || "");
+    $("fix-auto").hidden = !fixed;
+    $("fix-err").textContent = "";
+    document.querySelectorAll(".kb-w.editing").forEach(x => x.classList.remove("editing"));
+    el.classList.add("editing");
+
+    const pop = $("fix-pop"), card = $("result-card");
+    pop.hidden = false;
+    const cr = card.getBoundingClientRect(), wr = el.getBoundingClientRect();
+    const maxLeft = card.clientWidth - pop.offsetWidth - 12;
+    pop.style.left = Math.max(12, Math.min(maxLeft, wr.left - cr.left + wr.width / 2 - pop.offsetWidth / 2)) + "px";
+    pop.style.top = (wr.bottom - cr.top + 8) + "px";
+    $("fix-input").focus();
+    $("fix-input").select();
+  }
+
+  function closeFixPop() {
+    fixIndex = -1;
+    $("fix-pop").hidden = true;
+    document.querySelectorAll(".kb-w.editing").forEach(x => x.classList.remove("editing"));
+  }
+
+  function afterFixChange() {
+    saveFixes();
+    closeFixPop();
+    paintResult();
+    renderHistory();
+  }
+
+  function saveFix() {
+    const w = currentWords && currentWords[fixIndex];
+    if (!w) return closeFixPop();
+    const val = KBReadings.k2h($("fix-input").value.trim().replace(/\s+/g, ""));
+    if (!val) { delete fixes[w.s]; return afterFixChange(); }
+    if (!/^[\u3041-\u3096\u30FC]+$/.test(val)) { $("fix-err").textContent = t("fixErr"); return; }
+    if (val === w.r) delete fixes[w.s]; else fixes[w.s] = val;
+    afterFixChange();
+  }
+
+  function useAutoReading() {
+    const w = currentWords && currentWords[fixIndex];
+    if (w) delete fixes[w.s];
+    afterFixChange();
+  }
+
+  function resetAllFixes() {
+    if (!confirm(t("fixResetConfirm"))) return;
+    fixes = {};
+    afterFixChange();
   }
 
   /* ── Main furigana function ── */
@@ -457,10 +528,11 @@
       if (dictState === "error") throw new Error(t("dictError"));
       if (dictState !== "ready") { setStatus("loading", "stWaiting"); await workerReadyPromise; }
       setStatus("loading", "stWorking");
-      const { html, count } = await tokenizeAsync(text);
+      const tokens = await tokenizeAsync(text);
+      const words = KBReadings.buildWords(tokens);
       clearStatus();
-      showResult(html, count);
-      addToHistory(text, html, count);
+      showResult(words);
+      addToHistory(text, words);
     } catch (e) {
       setStatus("error", "stError", e.message);
     }
@@ -493,6 +565,21 @@
     $("font-up").addEventListener("click", () => changeFontSize(1));
     $("copy-btn").addEventListener("click", copyResult);
     $("dl-btn").addEventListener("click", downloadPDF);
+
+    $("furi-out").addEventListener("click", e => {
+      const w = e.target.closest(".kb-w"); if (w) openFixPop(w);
+    });
+    $("fix-save").addEventListener("click", saveFix);
+    $("fix-cancel").addEventListener("click", closeFixPop);
+    $("fix-auto").addEventListener("click", useAutoReading);
+    $("fix-reset-all").addEventListener("click", resetAllFixes);
+    $("fix-input").addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); saveFix(); }
+      else if (e.key === "Escape") closeFixPop();
+    });
+    document.addEventListener("mousedown", e => {
+      if (!$("fix-pop").hidden && !e.target.closest("#fix-pop") && !e.target.closest(".kb-w")) closeFixPop();
+    });
 
     $("history-toggle").addEventListener("click", toggleHistorySection);
     $("clear-history").addEventListener("click", clearHistory);

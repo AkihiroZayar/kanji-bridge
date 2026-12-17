@@ -3,6 +3,15 @@
 All notable changes to **Kanji Bridge 漢字ブリッジ** are documented here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] — 2026-12-17
+
+- **More accurate readings for numbers and counters.** Sound changes are now applied: 三本 さんぼん, 1本 いっぽん, 六分 ろっぷん, 八杯 はっぱい, 三匹 さんびき, 一個 いっこ, 三階 さんがい, 一人 ひとり, 四人 よにん, 四時 よじ, 九時 くじ, 二日 ふつか, 二十日 はつか, 三月一日 ついたち, 二十歳 はたち. Multi-character numbers are read as one (二十, 三千円, 二〇二六年).
+- **何 reads なん where it should** — 何ですか, 何の, 何だ.
+- **Furigana sits only over the kanji** — 食べる shows た over 食, not たべ over 食べ; お茶 shows ちゃ over 茶.
+- **Tap any word to fix its reading.** Fixes are saved on this device and used every time that word appears again; fixed readings are shown in cyan. Reset any time.
+- **No more silent gaps** — words the dictionary has no reading for are underlined with a dotted line so you can add one.
+- New `js/readings.js` reading engine; the worker now returns raw tokens. Service worker cache bumped to `kanji-bridge-v4`.
+
 ## [1.4.0] — 2026-10-26
 
 - **Clearer, step-by-step UI** built for general Japanese learners: ① paste text → ② add furigana → ③ result.
